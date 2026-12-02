@@ -16,6 +16,7 @@ import * as migration_20261124_090000_tier_price_usd from './20261124_090000_tie
 import * as migration_20261124_100000_post_php2shell from './20261124_100000_post_php2shell';
 import * as migration_20261126_090000_post_mekari_talenta from './20261126_090000_post_mekari_talenta';
 import * as migration_20261202_090000_project_asahi_forklift from './20261202_090000_project_asahi_forklift';
+import * as migration_20261202_100000_asahi_mockup_fix from './20261202_100000_asahi_mockup_fix';
 
 export const migrations = [
   {
@@ -107,5 +108,10 @@ export const migrations = [
     up: migration_20261202_090000_project_asahi_forklift.up,
     down: migration_20261202_090000_project_asahi_forklift.down,
     name: '20261202_090000_project_asahi_forklift',
+  },
+  {
+    up: migration_20261202_100000_asahi_mockup_fix.up,
+    down: migration_20261202_100000_asahi_mockup_fix.down,
+    name: '20261202_100000_asahi_mockup_fix',
   },
 ];
