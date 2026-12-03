@@ -17,6 +17,7 @@ import * as migration_20261124_100000_post_php2shell from './20261124_100000_pos
 import * as migration_20261126_090000_post_mekari_talenta from './20261126_090000_post_mekari_talenta';
 import * as migration_20261202_090000_project_asahi_forklift from './20261202_090000_project_asahi_forklift';
 import * as migration_20261202_100000_asahi_mockup_fix from './20261202_100000_asahi_mockup_fix';
+import * as migration_20261203_090000_post_laravel_rust from './20261203_090000_post_laravel_rust';
 
 export const migrations = [
   {
@@ -113,5 +114,10 @@ export const migrations = [
     up: migration_20261202_100000_asahi_mockup_fix.up,
     down: migration_20261202_100000_asahi_mockup_fix.down,
     name: '20261202_100000_asahi_mockup_fix',
+  },
+  {
+    up: migration_20261203_090000_post_laravel_rust.up,
+    down: migration_20261203_090000_post_laravel_rust.down,
+    name: '20261203_090000_post_laravel_rust',
   },
 ];
