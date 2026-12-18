@@ -6,7 +6,7 @@ import { headers } from "next/headers"
 import { getPayloadClient } from "@/lib/payload"
 import { isLang, type Lang } from "@/lib/i18n"
 
-export type LeadState = { ok: boolean; error?: "required" | "phone" | "email" | "rate" | "server" }
+export type LeadState = { ok: boolean; conversionId?: string; error?: "required" | "phone" | "email" | "rate" | "server" }
 
 const WINDOW_MS = 60 * 60 * 1000
 const MAX_PER_WINDOW = 5
@@ -71,7 +71,7 @@ export async function submitLead(_prev: LeadState, form: FormData): Promise<Lead
   const lang: Lang = isLang(langValue) ? langValue : "id"
   try {
     const payload = await getPayloadClient()
-    await payload.create({
+    const lead = await payload.create({
       collection: "leads",
       data: {
         name,
@@ -90,7 +90,8 @@ export async function submitLead(_prev: LeadState, form: FormData): Promise<Lead
       },
       overrideAccess: true,
     })
-    return { ok: true }
+    // Only a persisted lead receives an opaque conversion identifier.
+    return { ok: true, conversionId: `yms-brief-${lead.id}` }
   } catch (err) {
     console.error("Lead submission failed", err)
     return { ok: false, error: "server" }
