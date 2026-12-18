@@ -36,6 +36,7 @@ export default function BriefForm() {
   const [attribution, setAttribution] = useState("")
   const [clientError, setClientError] = useState<LeadState["error"]>()
   const formRef = useRef<HTMLFormElement>(null)
+  const trackedLeadId = useRef<string | undefined>(undefined)
 
   // ?service=… (calculator or a service page) pre-selects the service;
   // ?estimate=… carries the calculator answers into the brief.
@@ -62,10 +63,20 @@ export default function BriefForm() {
 
   useEffect(() => {
     if (state.ok) {
-      window.gtag?.("event", "generate_lead", { form: "project_brief", page_path: window.location.pathname })
+      // Honeypot and too-fast submissions deliberately report ok without a conversion ID.
+      if (state.conversionId && trackedLeadId.current !== state.conversionId && window.gtag) {
+        trackedLeadId.current = state.conversionId
+        window.gtag("event", "generate_lead", { form: "project_brief", page_path: window.location.pathname })
+        window.gtag("event", "conversion", {
+          send_to: "AW-17737646735/T2SGCMyLqs8dEI-F_IlC",
+          value: 1,
+          currency: "IDR",
+          transaction_id: state.conversionId,
+        })
+      }
       window.scrollTo({ top: 0, behavior: "smooth" })
     }
-  }, [state.ok])
+  }, [state.ok, state.conversionId])
 
   const serviceOptions = [...services.map((s) => s.copy[lang].name), b.unsure]
   if (preset && !serviceOptions.includes(preset)) serviceOptions.unshift(preset)

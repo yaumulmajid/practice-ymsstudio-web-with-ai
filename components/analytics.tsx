@@ -80,7 +80,7 @@ export default function Analytics() {
         link_location: location,
         link_text: (link.textContent || link.getAttribute("aria-label") || "").trim().slice(0, 60),
       })
-      gtag("event", "conversion", { send_to: ADS_WA_CONVERSION })
+      gtag("event", "conversion", { send_to: ADS_WA_CONVERSION, value: 1, currency: "IDR" })
     }
     document.addEventListener("click", onClick, { capture: true })
     return () => document.removeEventListener("click", onClick, { capture: true })
