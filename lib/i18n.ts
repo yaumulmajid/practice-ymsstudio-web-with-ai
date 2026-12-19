@@ -62,6 +62,8 @@ export type Project = {
   challenge: string
   solution: string
   result: string
+  /** Last edit in the CMS (YYYY-MM-DD), for the sitemap lastmod. */
+  updated: string
 }
 
 export type Settings = {

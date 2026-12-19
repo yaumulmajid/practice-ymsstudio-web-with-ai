@@ -155,7 +155,7 @@ export default function Footer() {
 
         <div className="mt-20 flex flex-col items-center justify-between gap-4 border-t border-ink/[0.07] py-8 text-xs text-ink/45 md:flex-row">
           <p>
-            © {year} YMS Web Studio. {f.rights}
+            © {year} YMS Studio. {f.rights}
           </p>
           <div className="flex flex-wrap gap-x-6 gap-y-2">
             <Link href={localePath(lang, PATHS.privacy)} className="transition-colors hover:text-ink">

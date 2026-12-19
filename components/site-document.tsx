@@ -37,7 +37,7 @@ export default async function SiteDocument({ lang, children }: { lang: Lang; chi
   return (
     <html lang={lang} className={`${inter.variable} ${serif.variable}`} suppressHydrationWarning>
       <head>
-        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="icon" href="/favicon.ico" sizes="32x32" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.webp" />
         <meta name="theme-color" content="#F7F9FB" />

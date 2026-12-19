@@ -141,7 +141,8 @@ export function buildStructuredData(site: SiteData) {
 }
 
 export const SITE = "https://ymsstudio.id"
-export const OG_IMAGE = `${SITE}/og-image.webp`
+// JPEG, not WebP: several link-preview scrapers (WhatsApp, LinkedIn) do not render WebP.
+export const OG_IMAGE = `${SITE}/og-image.jpg`
 
 export function buildMetadata(site: SiteData): Metadata {
   const { lang } = site
@@ -151,10 +152,6 @@ export function buildMetadata(site: SiteData): Metadata {
     metadataBase: new URL(SITE),
     title: t.title,
     description: t.description,
-    keywords:
-      lang === "id"
-        ? ["website UMKM", "jasa website UMKM", "jasa pembuatan website", "jasa website profesional", "jasa toko online", "jasa company profile", "jasa landing page", "YMS Studio"]
-        : ["web design Indonesia", "web development company Indonesia", "web developer Indonesia", "outsource web development Indonesia", "white label web development", "web design Cikarang", "web design Jakarta", "YMS Studio"],
     authors: [{ name: "YMS Studio" }],
     creator: "YMS Studio",
     publisher: "YMS Studio",
@@ -166,15 +163,13 @@ export function buildMetadata(site: SiteData): Metadata {
       alternateLocale: lang === "id" ? ["en_US"] : ["id_ID"],
       url,
       siteName: "YMS Studio",
-      images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: t.title, type: "image/webp" }],
+      images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: t.title, type: "image/jpeg" }],
     },
     twitter: {
       card: "summary_large_image",
       title: t.title,
       description: t.description,
       images: [OG_IMAGE],
-      creator: "@ymsstudio",
-      site: "@ymsstudio",
     },
     robots: {
       index: true,

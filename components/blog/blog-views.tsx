@@ -15,7 +15,7 @@ import { Meta, PostCard } from "@/components/blog/blog-cards"
 import { AuthorBox, headingConverters, ShareRow, Toc, tocFrom } from "@/components/blog/article-extras"
 import { getPost, getPosts } from "@/lib/content"
 import { blogPath, homePath, ui, type Lang } from "@/lib/i18n"
-import { SITE } from "@/lib/seo"
+import { OG_IMAGE, SITE } from "@/lib/seo"
 
 function Shell({ children }: { children: React.ReactNode }) {
   return (
@@ -82,7 +82,7 @@ export async function BlogArticle({ lang, slug }: { lang: Lang; slug: string }) 
       inLanguage: lang === "id" ? "id-ID" : "en-US",
       mainEntityOfPage: url,
       url,
-      image: [post.cover ? `${SITE}${post.cover}` : `${SITE}/og-image.webp`],
+      image: [post.cover ? `${SITE}${post.cover}` : OG_IMAGE],
       author: { "@type": "Organization", name: "YMS Studio", url: SITE },
       publisher: { "@type": "Organization", name: "YMS Studio", logo: { "@type": "ImageObject", url: `${SITE}/logo.webp` } },
     },

@@ -85,6 +85,7 @@ export const getSite = cache(async (lang: Lang): Promise<SiteData> => {
     challenge: s(p.challenge),
     solution: s(p.solution),
     result: s(p.result),
+    updated: s(p.updatedAt).slice(0, 10),
   }))
 
   const reviews: Review[] = reviewDocs.docs
