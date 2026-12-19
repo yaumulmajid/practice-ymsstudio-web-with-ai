@@ -2,7 +2,7 @@
 // look for one (https://llmstxt.org). Generated from the CMS and the page content
 // modules, so it cannot drift from what the site actually publishes.
 import { getPosts, getSite } from "@/lib/content"
-import { blogPath, localePath, PATHS } from "@/lib/i18n"
+import { ABOUT_LISTED, blogPath, localePath, PATHS } from "@/lib/i18n"
 import { LOCAL_CITIES, locals, services } from "@/lib/page-content/services"
 import { SITE } from "@/lib/seo"
 
@@ -28,7 +28,7 @@ ${tiers ? `Paket: ${tiers}.\n` : ""}Kontak: WhatsApp +${settings.waNumber}${sett
 ## Halaman utama
 
 ${line("Beranda", "/", "Ringkasan layanan, karya, harga, dan FAQ")}
-${line("Kontak & brief proyek", PATHS.brief, "Cara menghubungi studio dan formulir brief")}
+${ABOUT_LISTED ? line("Tentang YMS Studio", PATHS.about, "Siapa studio ini, cara kerja, lokasi, dan area layanan") + "\n" : ""}${line("Kontak & brief proyek", PATHS.brief, "Cara menghubungi studio dan formulir brief")}
 ${line("Kalkulator biaya", PATHS.calculator, "Estimasi biaya website berdasarkan kebutuhan")}
 ${line("Blog", blogPath("id"), "Panduan tentang website, SEO, dan pemasaran digital untuk UMKM")}
 

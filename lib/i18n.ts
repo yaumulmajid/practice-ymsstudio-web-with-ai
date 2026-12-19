@@ -15,6 +15,8 @@ export const PATHS = {
   privacy: "/kebijakan-privasi",
   terms: "/syarat-layanan",
   calculator: "/kalkulator-biaya",
+  /** Who the studio is — the page search engines and AI assistants read to resolve the entity. */
+  about: "/tentang",
   /** Contact page with the project brief form (the old /mulai-proyek redirects here). */
   brief: "/kontak",
   /** Local SEO page per city (lib/page-content/services.ts → LOCAL_CITIES). */
@@ -22,6 +24,13 @@ export const PATHS = {
   service: (slug: string) => `/layanan/${slug}`,
   project: (slug: string) => `/karya/${slug}`,
 } as const
+
+/**
+ * The About page is reachable at its URL but unlisted while its copy is under review:
+ * noindex, and left out of the footer, the sitemap and /llms.txt.
+ * Flip to true to publish it properly — that is the whole switch.
+ */
+export const ABOUT_LISTED = false
 
 /** Blog index page n (page 1 is the plain /blog URL). */
 export const blogPagePath = (lang: Lang, page: number) => (page > 1 ? `${blogPath(lang)}/page/${page}` : blogPath(lang))

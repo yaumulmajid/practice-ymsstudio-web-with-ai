@@ -5,7 +5,7 @@ import type { Lang } from "@/lib/i18n"
 
 export const pui = {
   id: {
-    footer: { legalLabel: "Legal", toolsLabel: "Mulai", calculator: "Kalkulator biaya", brief: "Kontak & brief proyek", local: "Jasa website Cikarang", alsoIn: "Juga di", cookies: "Pengaturan cookie" },
+    footer: { legalLabel: "Legal", toolsLabel: "Mulai", about: "Tentang kami", calculator: "Kalkulator biaya", brief: "Kontak & brief proyek", local: "Jasa website Cikarang", alsoIn: "Juga di", cookies: "Pengaturan cookie" },
     cookie: {
       title: "Kami memakai cookie",
       text: "Cookie analitik dan iklan (Google) membantu kami memahami kunjungan dan mengukur iklan. Website tetap bisa dipakai tanpa cookie ini.",
@@ -42,6 +42,29 @@ export const pui = {
       },
     },
     ctaBrief: "atau isi brief proyek",
+    about: {
+      label: "Tentang",
+      title: "Studio web kecil di",
+      em: "Cikarang",
+      intro:
+        "YMS Studio membuat website untuk UMKM, vendor kawasan industri, dan perusahaan di Indonesia. Desain sampai development dikerjakan sendiri, jadi Anda bicara langsung dengan orang yang membangun websitenya.",
+      whatTitle: "Yang kami kerjakan",
+      whatText: "Lima jenis pekerjaan, dari halaman tunggal sampai sistem custom. Dibangun dari nol, bukan template pasang jadi.",
+      howTitle: "Cara kerja",
+      whoTitle: "Siapa di balik YMS Studio",
+      whoCta: "Baca tulisan terbaru",
+      factsTitle: "Sekilas",
+      facts: [
+        { title: "Lokasi", text: "Graha Asri, Simpangan, Cikarang Utara, Kabupaten Bekasi, Jawa Barat 17534" },
+        { title: "Jam kerja", text: "Setiap hari, 08.00–20.00 WIB" },
+        { title: "Bahasa", text: "Indonesia dan Inggris" },
+        { title: "Cara kerja", text: "Online untuk seluruh Indonesia; tatap muka untuk Cikarang, Bekasi, dan sekitarnya" },
+      ],
+      areasTitle: "Area layanan",
+      areasText: "Tatap muka di Jabodetabek dan Karawang, online untuk seluruh Indonesia dan klien luar negeri.",
+      workTitle: "Karya terbaru",
+      workCta: "Lihat semua karya",
+    },
     contact: {
       title: "Hubungi kami",
       wa: "WhatsApp",
@@ -181,7 +204,7 @@ export const pui = {
     },
   },
   en: {
-    footer: { legalLabel: "Legal", toolsLabel: "Get started", calculator: "Cost calculator", brief: "Contact & project brief", local: "Web design in Cikarang", alsoIn: "Also in", cookies: "Cookie settings" },
+    footer: { legalLabel: "Legal", toolsLabel: "Get started", about: "About us", calculator: "Cost calculator", brief: "Contact & project brief", local: "Web design in Cikarang", alsoIn: "Also in", cookies: "Cookie settings" },
     cookie: {
       title: "We use cookies",
       text: "Analytics and advertising cookies (Google) help us understand visits and measure our ads. The website works without them.",
@@ -218,6 +241,29 @@ export const pui = {
       },
     },
     ctaBrief: "or send a project brief",
+    about: {
+      label: "About",
+      title: "A small web studio in",
+      em: "Cikarang",
+      intro:
+        "YMS Studio builds websites for small businesses, industrial-estate vendors, and companies across Indonesia. Design through development is handled in house, so you talk directly to whoever builds your site.",
+      whatTitle: "What we do",
+      whatText: "Five kinds of work, from a single page to a custom system. Built from scratch rather than assembled from a template.",
+      howTitle: "How we work",
+      whoTitle: "Who is behind YMS Studio",
+      whoCta: "Read the latest writing",
+      factsTitle: "At a glance",
+      facts: [
+        { title: "Location", text: "Graha Asri, Simpangan, North Cikarang, Bekasi Regency, West Java 17534, Indonesia" },
+        { title: "Hours", text: "Every day, 08:00–20:00 WIB (GMT+7)" },
+        { title: "Languages", text: "Indonesian and English" },
+        { title: "How we work", text: "Remote across Indonesia and abroad; in person around Cikarang and Bekasi" },
+      ],
+      areasTitle: "Where we work",
+      areasText: "In person around Greater Jakarta and Karawang, remotely across Indonesia and for clients abroad.",
+      workTitle: "Recent work",
+      workCta: "See all work",
+    },
     contact: {
       title: "Get in touch",
       wa: "WhatsApp",

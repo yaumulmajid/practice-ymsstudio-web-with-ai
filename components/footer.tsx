@@ -4,7 +4,7 @@ import { ArrowUpRight, Facebook, Instagram, Mail, MapPin, MessageCircle } from "
 import Link from "next/link"
 import { LangSwitch, Logo, useNavLinks } from "@/components/header"
 import { useLang, useSettings, useT, useWa } from "@/components/lang"
-import { homePath, localePath, PATHS } from "@/lib/i18n"
+import { ABOUT_LISTED, homePath, localePath, PATHS } from "@/lib/i18n"
 import { LOCAL_CITIES, LOCAL_SHORT, services } from "@/lib/page-content/services"
 import { openConsentSettings } from "@/lib/consent"
 import { pui } from "@/lib/pages-ui"
@@ -127,6 +127,13 @@ export default function Footer() {
                   {u.footer.calculator}
                 </Link>
               </li>
+              {ABOUT_LISTED && (
+                <li>
+                  <Link href={localePath(lang, PATHS.about)} className="text-sm text-ink/70 transition-colors duration-300 hover:text-brand">
+                    {u.footer.about}
+                  </Link>
+                </li>
+              )}
               {s.mapsUrl && (
                 <li>
                   <a

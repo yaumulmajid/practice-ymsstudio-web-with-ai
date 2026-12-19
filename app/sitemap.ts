@@ -1,7 +1,7 @@
 // /sitemap.xml — generated from the CMS on each request (no database at build time).
 import type { MetadataRoute } from "next"
 import { getPosts, getSite } from "@/lib/content"
-import { blogPagePath, blogPath, homePath, localePath, PATHS } from "@/lib/i18n"
+import { ABOUT_LISTED, blogPagePath, blogPath, homePath, localePath, PATHS } from "@/lib/i18n"
 import { BLOG_PER_PAGE, blogPageCount } from "@/components/blog/pagination"
 import { LOCAL_CITIES, services } from "@/lib/page-content/services"
 import { SITE } from "@/lib/seo"
@@ -44,6 +44,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const content: MetadataRoute.Sitemap = [
     ...services.flatMap((s) => shared(PATHS.service(s.slug), 0.9)),
     ...LOCAL_CITIES.flatMap((c) => shared(PATHS.local(c), c === "cikarang" || c === "bekasi" ? 0.9 : 0.8)),
+    ...(ABOUT_LISTED ? shared(PATHS.about, 0.7) : []),
     ...shared(PATHS.calculator, 0.7),
     ...shared(PATHS.brief, 0.6),
     ...site.projects.flatMap((p) => shared(PATHS.project(p.slug), 0.6, "monthly", p.updated || undefined)),
