@@ -32,11 +32,11 @@ export const PATHS = {
 } as const
 
 /**
- * The About page is reachable at its URL but unlisted while its copy is under review:
- * noindex, and left out of the footer, the sitemap and /llms.txt.
- * Flip to true to publish it properly — that is the whole switch.
+ * Whether the About page is published: indexable and listed in the footer, the sitemap
+ * and /llms.txt. Set it to false to pull the page back to noindex and unlisted — it keeps
+ * answering at its URL, which is how its copy was reviewed before launch.
  */
-export const ABOUT_LISTED = false
+export const ABOUT_LISTED = true
 
 /** Blog index page n (page 1 is the plain /blog URL). */
 export const blogPagePath = (lang: Lang, page: number) => (page > 1 ? `${blogPath(lang)}/page/${page}` : blogPath(lang))
