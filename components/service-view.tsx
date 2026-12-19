@@ -51,9 +51,12 @@ function Faqs({ items, title }: { items: { q: string; a: string }[]; title: stri
       <div className="mt-8 divide-y divide-ink/[0.07] border-y border-ink/[0.07]">
         {items.map((f) => (
           <details key={f.q} className="group py-5 [&_summary::-webkit-details-marker]:hidden">
-            <summary className="flex cursor-pointer list-none items-start justify-between gap-6 text-base font-medium text-ink sm:text-lg">
-              {f.q}
-              <Plus size={20} className="mt-1 shrink-0 text-ink/40 transition-transform duration-500 group-open:rotate-45" />
+            {/* The question is a heading: answer engines read the Q/A pairs off the outline. */}
+            <summary className="cursor-pointer list-none">
+              <h3 className="flex items-start justify-between gap-6 text-base font-medium text-ink sm:text-lg">
+                {f.q}
+                <Plus size={20} className="mt-1 shrink-0 text-ink/40 transition-transform duration-500 group-open:rotate-45" />
+              </h3>
             </summary>
             <p className="mt-3 max-w-3xl text-sm leading-relaxed text-ink/60 sm:text-base">{f.a}</p>
           </details>

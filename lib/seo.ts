@@ -1,6 +1,8 @@
 // SEO: shared metadata pieces and JSON-LD structured data per language.
 import type { Metadata } from "next"
 import type { SiteData } from "@/lib/content"
+import type { Tier } from "@/lib/i18n"
+import { priceToNumber } from "@/lib/price"
 
 const BASE = "https://ymsstudio.id"
 /** Stable node ids. Every page points at these instead of repeating the business inline,
@@ -50,6 +52,30 @@ export function buildStructuredData(site: SiteData) {
   const social = [settings.instagram, settings.facebook].filter(Boolean)
   const rated = site.dict.reviews.items.filter((r) => r.rating >= 1 && r.rating <= 5 && r.name)
 
+  // One Offer per package from the CMS. "How much does a website cost" is the highest-value
+  // question asked of answer engines, and only the cheapest tier used to be readable.
+  const tierOffer = (t: Tier) => {
+    const usd = en && t.priceUsd ? t.priceUsd.replace(/[^0-9.]/g, "") : ""
+    const idr = priceToNumber(t.price)
+    const price = usd || (idr ? String(idr) : "")
+    if (!price) return undefined
+    return {
+      "@type": "Offer",
+      name: t.name,
+      description: t.tagline,
+      price,
+      priceCurrency: usd ? "USD" : "IDR",
+      availability: "https://schema.org/InStock",
+      url: BASE,
+      itemOffered: { "@type": "Service", name: t.name, serviceType: t.name, description: t.tagline, provider: { "@id": ID.org } },
+    }
+  }
+  const offers = site.dict.pricing.tiers.map(tierOffer).filter((o): o is NonNullable<typeof o> => Boolean(o))
+  // priceRange follows the CMS rather than a hard-coded string that drifts when prices change.
+  const idrPrices = site.dict.pricing.tiers.map((t) => priceToNumber(t.price)).filter((n): n is number => Boolean(n))
+  const rupiah = (n: number) => `Rp ${n.toLocaleString("id-ID")}`
+  const priceRange = idrPrices.length ? `${rupiah(Math.min(...idrPrices))} - ${rupiah(Math.max(...idrPrices))}` : "Rp 2.000.000 - Rp 6.000.000"
+
   // One business node. ProfessionalService is a LocalBusiness, which is an Organization:
   // the three separate nodes this used to emit described the same thing three times.
   const organization = {
@@ -65,7 +91,7 @@ export function buildStructuredData(site: SiteData) {
       ? "Web design and development studio in Cikarang, Indonesia: landing pages, company profiles, online stores, custom web apps, and white-label work for agencies. Fast, mobile-friendly, SEO-ready, from IDR 2 million."
       : "Jasa pembuatan website profesional untuk UMKM Indonesia. Cepat, mobile-friendly, SEO-ready, mulai Rp 2 juta, dan bergaransi.",
     telephone: `+${settings.waNumber}`,
-    priceRange: "Rp 2.000.000 - Rp 6.000.000",
+    priceRange,
     currenciesAccepted: "IDR",
     address: {
       "@type": "PostalAddress",
@@ -85,8 +111,19 @@ export function buildStructuredData(site: SiteData) {
         closes: "20:00",
       },
     ],
-    sameAs: [...social, `https://wa.me/${settings.waNumber}`],
+    // Profiles that corroborate the business exists. The Google Business Profile link counts;
+    // Instagram/Facebook only appear once the CMS holds a real profile URL, not a placeholder.
+    sameAs: [...social, ...(settings.mapsUrl ? [settings.mapsUrl] : []), `https://wa.me/${settings.waNumber}`],
     knowsAbout: KNOWS_ABOUT[site.lang],
+    ...(offers.length
+      ? {
+          hasOfferCatalog: {
+            "@type": "OfferCatalog",
+            name: en ? "Website packages" : "Paket pembuatan website",
+            itemListElement: offers,
+          },
+        }
+      : {}),
     knowsLanguage: ["id", "en"],
     serviceType: en
       ? ["Web Design", "Web Development", "Landing Page Design", "Company Profile Website", "Online Store Development", "Custom Web App Development", "WordPress Development", "Next.js Development", "White-Label Web Development"]
@@ -139,13 +176,7 @@ export function buildStructuredData(site: SiteData) {
     description: en
       ? "Professional web design and development from Indonesia: landing pages, online stores, and company profiles from IDR 2 million, plus custom web apps."
       : "Jasa pembuatan website profesional untuk UMKM Indonesia. Termasuk landing page, toko online, company profile mulai Rp 2 juta.",
-    offers: {
-      "@type": "Offer",
-      price: "2000000",
-      priceCurrency: "IDR",
-      availability: "https://schema.org/InStock",
-      url: BASE,
-    },
+    ...(offers.length ? { offers } : {}),
   }
 
   return {
