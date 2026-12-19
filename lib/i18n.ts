@@ -2,13 +2,19 @@
 // Everything else — page copy, projects, reviews, pricing, FAQ, blog — is edited
 // in the CMS (Payload, /admin). See lib/content.ts.
 
+import { toEnPath } from "@/lib/routes"
+
 export type Lang = "id" | "en"
 export const LANGS: Lang[] = ["id", "en"]
 export const isLang = (v: unknown): v is Lang => v === "id" || v === "en"
 export const homePath = (lang: Lang) => (lang === "id" ? "/" : "/en")
 export const blogPath = (lang: Lang, slug?: string) => `${lang === "id" ? "" : "/en"}/blog${slug ? `/${slug}` : ""}`
-/** Any site path in a language: "/x" (Indonesian) or "/en/x". Paths are shared by both languages. */
-export const localePath = (lang: Lang, path: string) => (lang === "id" ? path || "/" : `/en${path === "/" ? "" : path}`)
+/** Any site path in a language: "/x" (Indonesian) or its English URL under "/en" (see lib/routes.ts). */
+export const localePath = (lang: Lang, path: string) => {
+  if (lang === "id") return path || "/"
+  const en = toEnPath(path)
+  return `/en${en === "/" ? "" : en}`
+}
 
 /** Public pages besides home and blog (same slug in both languages). */
 export const PATHS = {

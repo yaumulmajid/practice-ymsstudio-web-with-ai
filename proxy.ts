@@ -2,6 +2,7 @@
 // Internally every public page lives under app/(frontend)/[lang], so Indonesian
 // requests are rewritten to /id/... (the address bar keeps the clean URL).
 import { NextResponse, type NextRequest } from "next/server"
+import { isStaleEnPath, toEnPath, toIdPath } from "@/lib/routes"
 
 /** Marks a request this proxy has already rewritten, so a second pass does not redirect it. */
 const REWRITTEN = "x-yms-rewritten"
@@ -16,8 +17,20 @@ export function proxy(request: NextRequest) {
     return NextResponse.redirect(`https://${host.slice(4)}${pathname}${search}`, 301)
   }
 
-  // /en/... is a real public path.
-  if (/^\/en(\/|$)/.test(pathname)) return NextResponse.next()
+  // /en/... is a real public path, but its URLs are English (lib/routes.ts) while the route
+  // files live under the Indonesian segments. Translate the request onto the route, and send
+  // the old untranslated URL to the new one so the two never both answer.
+  if (/^\/en(\/|$)/.test(pathname)) {
+    if (request.headers.get(REWRITTEN) || isMetadataImage(pathname)) return NextResponse.next()
+    const rest = pathname.slice(3) || "/"
+    if (isStaleEnPath(rest)) {
+      const to = toEnPath(rest)
+      return NextResponse.redirect(new URL(`/en${to === "/" ? "" : to}${search}`, request.url), 301)
+    }
+    const onRoute = toIdPath(rest)
+    if (onRoute === rest) return NextResponse.next()
+    return rewriteTo(request, `/en${onRoute === "/" ? "" : onRoute}`)
+  }
 
   // /id/... is internal only. Our own rewrite carries the marker header (the proxy can
   // run again for it). Anything else is an outside request that would serve a second
@@ -28,8 +41,13 @@ export function proxy(request: NextRequest) {
     return NextResponse.redirect(new URL(`${pathname.slice(3) || "/"}${search}`, request.url), 301)
   }
 
+  return rewriteTo(request, `/id${pathname === "/" ? "" : pathname}`)
+}
+
+/** Rewrite onto an internal route, marking the request so a second pass leaves it alone. */
+function rewriteTo(request: NextRequest, pathname: string) {
   const url = request.nextUrl.clone()
-  url.pathname = `/id${pathname === "/" ? "" : pathname}`
+  url.pathname = pathname
   const headers = new Headers(request.headers)
   headers.set(REWRITTEN, "1")
   return NextResponse.rewrite(url, { request: { headers } })
