@@ -18,6 +18,7 @@ import * as migration_20261126_090000_post_mekari_talenta from './20261126_09000
 import * as migration_20261202_090000_project_asahi_forklift from './20261202_090000_project_asahi_forklift';
 import * as migration_20261202_100000_asahi_mockup_fix from './20261202_100000_asahi_mockup_fix';
 import * as migration_20261203_090000_post_laravel_rust from './20261203_090000_post_laravel_rust';
+import * as migration_20261219_090000_seo_title_length from './20261219_090000_seo_title_length';
 
 export const migrations = [
   {
@@ -119,5 +120,10 @@ export const migrations = [
     up: migration_20261203_090000_post_laravel_rust.up,
     down: migration_20261203_090000_post_laravel_rust.down,
     name: '20261203_090000_post_laravel_rust',
+  },
+  {
+    up: migration_20261219_090000_seo_title_length.up,
+    down: migration_20261219_090000_seo_title_length.down,
+    name: '20261219_090000_seo_title_length',
   },
 ];
