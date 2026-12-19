@@ -349,8 +349,6 @@ export type LocalPage = {
   city: LocalCity
   /** Small label above the page title. */
   label: string
-  /** Cities for the Service structured data (areaServed). */
-  areaServed: string[]
   copy: Record<Lang, LocalCopy>
 }
 
@@ -676,9 +674,9 @@ const depok: Record<Lang, LocalCopy> = {
 }
 
 export const locals: Record<LocalCity, LocalPage> = {
-  cikarang: { city: "cikarang", label: "Cikarang · Kabupaten Bekasi", areaServed: ["Cikarang"], copy: cikarang },
-  bekasi: { city: "bekasi", label: "Bekasi", areaServed: ["Bekasi"], copy: bekasi },
-  jakarta: { city: "jakarta", label: "Jakarta", areaServed: ["Jakarta"], copy: jakarta },
-  karawang: { city: "karawang", label: "Karawang", areaServed: ["Karawang"], copy: karawang },
-  depok: { city: "depok", label: "Depok", areaServed: ["Depok"], copy: depok },
+  cikarang: { city: "cikarang", label: "Cikarang · Kabupaten Bekasi", copy: cikarang },
+  bekasi: { city: "bekasi", label: "Bekasi", copy: bekasi },
+  jakarta: { city: "jakarta", label: "Jakarta", copy: jakarta },
+  karawang: { city: "karawang", label: "Karawang", copy: karawang },
+  depok: { city: "depok", label: "Depok", copy: depok },
 }

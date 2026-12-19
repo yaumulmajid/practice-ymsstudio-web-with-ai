@@ -12,7 +12,7 @@ export const dynamic = "force-dynamic"
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [id, en, site] = await Promise.all([getPosts("id"), getPosts("en"), getSite("id")])
-  const pair = (idPath: string, enPath: string) => ({ languages: { "id-ID": abs(idPath), "en-US": abs(enPath) } })
+  const pair = (idPath: string, enPath: string) => ({ languages: { id: abs(idPath), en: abs(enPath) } })
   // lastModified is only ever a real date: a made-up one makes Google distrust every lastmod on the site.
   const newest = (list: typeof id) => list[0]?.updated || list[0]?.date || undefined
 

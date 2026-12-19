@@ -12,7 +12,7 @@ import { domain, isLang, localePath, PATHS, type Lang, type Project } from "@/li
 import { absUrl, breadcrumbLd, crumbs, pageMetadata } from "@/lib/page-meta"
 import { services } from "@/lib/page-content/services"
 import { pui } from "@/lib/pages-ui"
-import { SITE } from "@/lib/seo"
+import { ID, SITE } from "@/lib/seo"
 
 type Props = { params: Promise<{ lang: string; slug: string }> }
 
@@ -61,7 +61,7 @@ export default async function Page({ params }: Props) {
     image: p.image ? `${SITE}${p.image}` : undefined,
     genre: p.category,
     keywords: p.tags.join(", "),
-    creator: { "@type": "Organization", name: "YMS Studio", url: SITE },
+    creator: { "@id": ID.org },
     about: { "@type": "WebSite", name: p.client, url: p.url },
   }
 

@@ -44,10 +44,9 @@ export default async function SiteDocument({ lang, children }: { lang: Lang; chi
         <link rel="preconnect" href="https://www.googletagmanager.com" />
         {/* Google Consent Mode v2: must run before any Google tag. */}
         <script dangerouslySetInnerHTML={{ __html: consentDefaultScript }} />
-        {/* FAQPage markup is added on the home page only (where the FAQ is visible). */}
-        {Object.entries(structuredData).filter(([k]) => k !== "faq").map(([, data], i) => (
-          <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />
-        ))}
+        {/* One @graph for the business, the site and the service. FAQPage is added on the
+            home page only, where the FAQ is actually visible. */}
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData.graph) }} />
       </head>
 
       <body className="antialiased">

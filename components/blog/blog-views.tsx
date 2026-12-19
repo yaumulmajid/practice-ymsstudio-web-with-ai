@@ -15,7 +15,7 @@ import { Meta, PostCard } from "@/components/blog/blog-cards"
 import { AuthorBox, headingConverters, ShareRow, Toc, tocFrom } from "@/components/blog/article-extras"
 import { getPost, getPosts } from "@/lib/content"
 import { blogPath, homePath, ui, type Lang } from "@/lib/i18n"
-import { OG_IMAGE, SITE } from "@/lib/seo"
+import { ID, OG_IMAGE, SITE } from "@/lib/seo"
 
 function Shell({ children }: { children: React.ReactNode }) {
   return (
@@ -83,8 +83,8 @@ export async function BlogArticle({ lang, slug }: { lang: Lang; slug: string }) 
       mainEntityOfPage: url,
       url,
       image: [post.cover ? `${SITE}${post.cover}` : OG_IMAGE],
-      author: { "@type": "Organization", name: "YMS Studio", url: SITE },
-      publisher: { "@type": "Organization", name: "YMS Studio", logo: { "@type": "ImageObject", url: `${SITE}/logo.webp` } },
+      author: { "@id": ID.org },
+      publisher: { "@id": ID.org },
     },
     {
       "@context": "https://schema.org",

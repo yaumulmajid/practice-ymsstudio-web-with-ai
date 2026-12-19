@@ -5,7 +5,7 @@ import { blogPagePath, blogPath, ui, type Lang } from "@/lib/i18n"
 import { OG_IMAGE, SITE } from "@/lib/seo"
 
 const other = (lang: Lang): Lang => (lang === "id" ? "en" : "id")
-const hreflang = (lang: Lang) => (lang === "id" ? "id-ID" : "en-US")
+const hreflang = (lang: Lang) => lang
 /** <link rel="alternate" type="application/rss+xml"> for feed readers. */
 const feed = (lang: Lang) => ({ "application/rss+xml": [{ url: `${SITE}${blogPath(lang)}/feed.xml`, title: "YMS Studio Blog" }] })
 
@@ -24,7 +24,7 @@ export function blogIndexMetadata(lang: Lang, page = 1): Metadata {
         : {
             canonical: url,
             types: feed(lang),
-            languages: { "id-ID": `${SITE}${blogPath("id")}`, "en-US": `${SITE}${blogPath("en")}`, "x-default": `${SITE}${blogPath("id")}` },
+            languages: { id: `${SITE}${blogPath("id")}`, en: `${SITE}${blogPath("en")}`, "x-default": `${SITE}${blogPath("id")}` },
           },
     openGraph: {
       title,

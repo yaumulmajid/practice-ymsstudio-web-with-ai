@@ -10,6 +10,7 @@ import { Breadcrumbs, JsonLd, PageHero, Shell } from "@/components/page-shell"
 import { getSite } from "@/lib/content"
 import { localePath, PATHS, waLink, type Lang, type Project, type Tier } from "@/lib/i18n"
 import { absUrl, breadcrumbLd, crumbs, faqLd } from "@/lib/page-meta"
+import { ID } from "@/lib/seo"
 import { LOCAL_CITIES, LOCAL_SHORT, locals, services, type LocalCity, type LocalCopy, type Service, type ServiceCopy } from "@/lib/page-content/services"
 import { pui } from "@/lib/pages-ui"
 import { priceToNumber, tierPrice, tierWaText } from "@/lib/price"
@@ -75,6 +76,9 @@ export default async function ServiceView(props: Props) {
   const tier: Tier | undefined = props.kind === "service" && props.service.tierIndex !== null ? t.pricing.tiers[props.service.tierIndex] : undefined
   const isCustom = props.kind === "service" && props.service.tierIndex === null
 
+  // Structured-data coverage comes from the areas the page itself lists (minus the nationwide catch-all).
+  const areasServed = (localCopy?.areas ?? []).filter((a) => !/indonesia/i.test(a))
+
   const wanted = props.kind === "service" ? props.service.projects : site.projects.map((p) => p.slug)
   const picked = wanted
     .map((slug) => site.projects.find((p) => p.slug === slug))
@@ -96,8 +100,8 @@ export default async function ServiceView(props: Props) {
     serviceType: copy.name,
     description: copy.description,
     url: absUrl(lang, path),
-    provider: { "@type": "LocalBusiness", "@id": "https://ymsstudio.id/#services", name: "YMS Studio", url: "https://ymsstudio.id" },
-    areaServed: props.kind === "local" ? locals[props.city].areaServed.map((name) => ({ "@type": "City", name })) : { "@type": "Country", name: "Indonesia" },
+    provider: { "@id": ID.org },
+    areaServed: props.kind === "local" ? areasServed.map((name) => ({ "@type": "Place", name })) : { "@type": "Country", name: "Indonesia" },
     ...(offer ? { offers: { "@type": "Offer", price: offer.price, priceCurrency: offer.currency, url: absUrl(lang, path), availability: "https://schema.org/InStock" } } : {}),
   }
 

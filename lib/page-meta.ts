@@ -32,7 +32,7 @@ export function pageMetadata({
     description,
     alternates: {
       canonical: url,
-      languages: { "id-ID": absUrl("id", path), "en-US": absUrl("en", path), "x-default": absUrl("id", path) },
+      languages: { id: absUrl("id", path), en: absUrl("en", path), "x-default": absUrl("id", path) },
     },
     openGraph: { title, description, url, type: "website", siteName: "YMS Studio", locale: ui[lang].ogLocale, ...(generatedImage ? {} : { images: [img] }) },
     twitter: { card: "summary_large_image", title, description, ...(generatedImage ? {} : { images: [img.url] }) },

@@ -8,6 +8,7 @@ import { getSite } from "@/lib/content"
 import { isLang, PATHS, waLink } from "@/lib/i18n"
 import { absUrl, breadcrumbLd, crumbs, pageMetadata } from "@/lib/page-meta"
 import { pui } from "@/lib/pages-ui"
+import { ID } from "@/lib/seo"
 
 type Props = { params: Promise<{ lang: string }> }
 
@@ -39,7 +40,7 @@ export default async function Page({ params }: Props) {
     "@type": "ContactPage",
     name: `${c.title} · YMS Studio`,
     url: absUrl(lang, PATHS.brief),
-    about: { "@id": "https://ymsstudio.id/#services" },
+    about: { "@id": ID.org },
   }
 
   return (
