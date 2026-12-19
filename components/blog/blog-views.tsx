@@ -78,12 +78,14 @@ export async function BlogArticle({ lang, slug }: { lang: Lang; slug: string }) 
       datePublished: post.date,
       dateModified: post.updated || post.date,
       articleSection: post.category || undefined,
+      abstract: post.excerpt,
+      speakable: { "@type": "SpeakableSpecification", cssSelector: ["h1", "#article-summary"] },
       wordCount: post.words,
       inLanguage: lang === "id" ? "id-ID" : "en-US",
       mainEntityOfPage: url,
       url,
       image: [post.cover ? `${SITE}${post.cover}` : OG_IMAGE],
-      author: { "@id": ID.org },
+      author: { "@id": ID.person },
       publisher: { "@id": ID.org },
     },
     {
@@ -112,7 +114,7 @@ export async function BlogArticle({ lang, slug }: { lang: Lang; slug: string }) 
         <Reveal as="h1" delay={120} className="mt-6 text-[1.875rem] font-semibold leading-[1.12] tracking-[-0.035em] text-ink sm:text-5xl lg:text-6xl">
           {post.title}
         </Reveal>
-        <Reveal as="p" delay={180} className="mt-6 text-lg leading-relaxed text-ink/55 sm:text-xl">
+        <Reveal as="p" id="article-summary" delay={180} className="mt-6 text-lg leading-relaxed text-ink/55 sm:text-xl">
           {post.excerpt}
         </Reveal>
 

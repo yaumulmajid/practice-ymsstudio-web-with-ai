@@ -3,15 +3,20 @@ import type { Metadata } from "next"
 import type { SiteData } from "@/lib/content"
 import type { Tier } from "@/lib/i18n"
 import { priceToNumber } from "@/lib/price"
+import { pui } from "@/lib/pages-ui"
 
 const BASE = "https://ymsstudio.id"
 /** Stable node ids. Every page points at these instead of repeating the business inline,
  *  so search engines and LLMs resolve one entity rather than a dozen look-alikes. */
 export const ID = {
   org: `${BASE}/#organization`,
+  person: `${BASE}/#yaumul-majid`,
   website: `${BASE}/#website`,
   service: `${BASE}/#service`,
 } as const
+
+/** Public profiles for the founder. Add LinkedIn/GitHub here to corroborate the person. */
+const PERSON_SAME_AS: string[] = []
 
 /** Topics the studio actually works in — the explicit topical-authority signal for AI search. */
 const KNOWS_ABOUT = {
@@ -125,6 +130,8 @@ export function buildStructuredData(site: SiteData) {
         }
       : {}),
     knowsLanguage: ["id", "en"],
+    founder: { "@id": ID.person },
+    employee: { "@id": ID.person },
     serviceType: en
       ? ["Web Design", "Web Development", "Landing Page Design", "Company Profile Website", "Online Store Development", "Custom Web App Development", "WordPress Development", "Next.js Development", "White-Label Web Development"]
       : [
@@ -158,6 +165,21 @@ export function buildStructuredData(site: SiteData) {
       : {}),
   }
 
+  // The human behind the studio and the articles. PERSON_SAME_AS is empty until there are
+  // real profile URLs to point at — an empty sameAs corroborates nothing.
+  const person = {
+    "@type": "Person",
+    "@id": ID.person,
+    name: "Yaumul Majid",
+    jobTitle: en ? "Founder & Web Developer" : "Pendiri & Web Developer",
+    description: pui[site.lang].blog.authorBio,
+    url: `${BASE}${site.lang === "en" ? "/en" : ""}`,
+    worksFor: { "@id": ID.org },
+    knowsAbout: KNOWS_ABOUT[site.lang],
+    knowsLanguage: ["id", "en"],
+    ...(PERSON_SAME_AS.length ? { sameAs: PERSON_SAME_AS } : {}),
+  }
+
   const website = {
     "@type": "WebSite",
     "@id": ID.website,
@@ -181,7 +203,7 @@ export function buildStructuredData(site: SiteData) {
 
   return {
     /** One @graph for the whole site, emitted on every page by site-document.tsx. */
-    graph: { "@context": "https://schema.org", "@graph": [organization, website, service] },
+    graph: { "@context": "https://schema.org", "@graph": [organization, person, website, service] },
     /** FAQPage is emitted only where the FAQ is actually visible (the home page). */
     faq: {
       "@context": "https://schema.org",

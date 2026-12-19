@@ -84,6 +84,7 @@ export function AuthorBox({ lang }: { lang: Lang }) {
       <div>
         <p className="text-xs font-medium uppercase tracking-[0.18em] text-ink/40">{b.authorLabel}</p>
         <p className="mt-1 text-lg font-semibold tracking-[-0.02em] text-ink">{b.authorName}</p>
+        <p className="mt-0.5 text-sm text-ink/50">{b.authorRole}</p>
         <p className="mt-2 text-sm leading-relaxed text-ink/60">{b.authorBio}</p>
         <Link href={`${localePath(lang, "/")}#work`} className="mt-3 inline-block text-sm font-medium text-brand-deep underline decoration-brand/30 underline-offset-4 hover:decoration-brand">
           {b.authorCta} →
