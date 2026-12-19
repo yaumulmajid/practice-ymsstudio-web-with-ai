@@ -30,8 +30,13 @@ const serif = Instrument_Serif({
 /** The <html> document shared by every language's root layout. */
 export default async function SiteDocument({ lang, children }: { lang: Lang; children: React.ReactNode }) {
   const site = await getSite(lang)
-  // GA4 property (e.g. G-XXXXXXX), set in the server .env; Google Ads is always on.
-  const gaId = /^G-[A-Z0-9]+$/.test(process.env.GA_MEASUREMENT_ID ?? "") ? process.env.GA_MEASUREMENT_ID : ""
+  // GA4 property. A measurement id is public — it ships in the HTML of every page — so it
+  // lives here next to the Google Ads id rather than in the server .env. Set
+  // GA_MEASUREMENT_ID to point a deployment at a different property (a staging one, say);
+  // anything that is not a well-formed id is ignored rather than written into a broken tag.
+  const GA4_PROPERTY = "G-V60V3XYG28"
+  const envGaId = process.env.GA_MEASUREMENT_ID ?? ""
+  const gaId = /^G-[A-Z0-9]+$/.test(envGaId) ? envGaId : GA4_PROPERTY
   const structuredData = buildStructuredData(site)
 
   return (
